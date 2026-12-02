@@ -26,7 +26,7 @@
             class="el-button el-button--primary"
             style="padding: 13px 20px;"
           >
-            <i class="el-icon-search" />
+            <el-icon aria-hidden="true"><SearchIcon /></el-icon>
           </button>
           <!-- 没有输入内容显示 -->
           <dl

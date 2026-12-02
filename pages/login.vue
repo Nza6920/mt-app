@@ -57,13 +57,12 @@
   export default {
     data: () => {
       return {
-        checked: '',
+        checked: false,
         username: '',
         password: '',
         error: ''
       }
     },
-    layout: 'blank',
     methods: {
       login: function () {
         let self = this;
@@ -87,6 +86,10 @@
       }
     }
   }
+</script>
+
+<script setup>
+definePageMeta({ layout: 'blank' })
 </script>
 
 <style lang="scss">

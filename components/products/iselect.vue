@@ -1,7 +1,7 @@
 <template>
   <div class="m-product-select">
     <dl class="tab">
-      <dt>{{ name }}<i class="el-icon-arrow-down el-icon--right" /></dt>
+      <dt>{{ name }}<el-icon class="el-icon--right" aria-hidden="true"><ArrowDown /></el-icon></dt>
       <dd>
         <h3>{{ name }}</h3>
         <span

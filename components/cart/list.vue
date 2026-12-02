@@ -18,7 +18,7 @@
       label="数量"
       width="212"
     >
-      <template slot-scope="scope">
+      <template #default="scope">
         <el-input-number
           v-model="scope.row.count"
           :min="0"
@@ -28,7 +28,7 @@
     <el-table-column
       label="总价"
     >
-      <template slot-scope="scope">
+      <template #default="scope">
         <div>
           {{ scope.row.price * scope.row.count }}
         </div>

@@ -4,7 +4,7 @@
       <my-header />
     </el-header>
     <el-main>
-      <nuxt />
+      <slot />
     </el-main>
     <el-footer height="100%">
       <my-footer />

@@ -50,29 +50,29 @@
   import Summa from '../components/detail/summary.vue'
   import List from '../components/detail/list.vue'
 
-  export default {
+  export default defineNuxtComponent({
     name: "Detail",
     components: {
       Crumbs,
       Summa,
       List
     },
-    async asyncData(ctx) {
-      let {keyword, type} = ctx.query;
-      let {status, data: {product, more: list, login}} = await ctx.$axios.get('/search/products', {
+    async asyncData(nuxtApp) {
+      const { keyword = '', type = '' } = useRoute().query
+      let {status, data: {product, more: list, login}} = await nuxtApp.$axios.get('/search/products', {
         params: {
           keyword,
           type,
-          city: ctx.store.state.geo.position.city
+          city: nuxtApp.$store.state.geo.position.city
         }
       })
 
-      if (status === 200) {
+      if (status === 200 && product) {
         return {
           keyword,
           product,
           type,
-          list,
+          list: list ?? [],
           login
         }
       } else {
@@ -90,7 +90,7 @@
         return this.list.filter(item => item.photos.length).length
       }
     }
-  }
+  })
 </script>
 
 <style lang="scss">

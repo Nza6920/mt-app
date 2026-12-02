@@ -8,23 +8,23 @@
         <h3>我的美团</h3>
         <dl>
           <dt>我的订单</dt>
-          <dd>全部订单<i class="el-icon-arrow-right" /></dd>
-          <dd>待付款<i class="el-icon-arrow-right" /></dd>
-          <dd>待使用<i class="el-icon-arrow-right" /></dd>
+          <dd>全部订单<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
+          <dd>待付款<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
+          <dd>待使用<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
         </dl>
         <dl>
           <dt>我的收藏</dt>
-          <dd>收藏的商家<i class="el-icon-arrow-right" /></dd>
-          <dd>收藏的团购<i class="el-icon-arrow-right" /></dd>
+          <dd>收藏的商家<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
+          <dd>收藏的团购<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
         </dl>
         <dl>
           <dt>抵用券</dt>
-          <dd>可用券<i class="el-icon-arrow-right" /></dd>
-          <dd>失效券<i class="el-icon-arrow-right" /></dd>
+          <dd>可用券<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
+          <dd>失效券<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
         </dl>
         <dl>
           <dt>个人信息</dt>
-          <dd>账户设置<i class="el-icon-arrow-right" /></dd>
+          <dd>账户设置<el-icon aria-hidden="true"><ArrowRight /></el-icon></dd>
         </dl>
       </el-col>
       <el-col
@@ -33,7 +33,6 @@
       >
         <el-tabs
           v-model="activeName"
-          @tab-click="handleClick"
         >
           <el-tab-pane
             label="全部订单"
@@ -68,13 +67,13 @@
 <script>
   import List from '../components/order/list.vue'
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       List
     },
-    async asyncData(ctx) {
-      let {status, data: {code, list}} = await ctx.$axios.post('/order/getOrders')
-      if (status === 200 && code === 0 && list.length) {
+    async asyncData(nuxtApp) {
+      let {status, data: {code, list}} = await nuxtApp.$axios.post('/order/getOrders')
+      if (status === 200 && code === 0 && list?.length) {
         return {
           list: list.map(item => {
             return {
@@ -98,6 +97,7 @@
           })
         }
       }
+      return { list: [], cur: [] }
     },
     data() {
       return {
@@ -130,13 +130,8 @@
           }
         })
       }
-    },
-    methods: {
-      handleClick(tab) {
-        this.activeName = tab.name
-      }
     }
-  }
+  })
 </script>
 
 <style lang="scss">

@@ -1,22 +1,21 @@
 # mt-app
 
-> my mt app by nuxt.js
+The Nuxt application and Koa API run in the same Node.js process.
 
-## Build Setup
+Use a Node.js version supported by Nuxt 4.7. The minimum version on the Node 22 line is 22.22.3. Run MongoDB and Redis locally before starting the application.
 
-``` bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+```sh
+npm ci
+npm run dev
 ```
 
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+To build and serve the application in production mode:
+
+```sh
+npm run build
+npm run start
+```
+
+The server listens on port 3000 by default. Set `MONGODB_URI` to override the default local MongoDB database. Set `MT_SESSION_KEYS` to a comma-separated list of session signing keys for a deployed instance. Set `MT_UPSTREAM_URL` to override the geo and search service origin.
+
+`npm run generate` produces static pages. The Koa API and its database still need to be hosted for interactive features.

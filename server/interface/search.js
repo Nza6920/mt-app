@@ -1,5 +1,5 @@
-import Router from 'koa-router'
-import axios from './utils/axios'
+import Router from '@koa/router'
+import axios, { upstreamOrigin } from './utils/axios'
 import Poi from '../dbs/models/poi'
 
 
@@ -7,7 +7,7 @@ let router = new Router({
   prefix: '/search'
 })
 
-let url = 'http://cp-tools.cn/search';
+let url = `${upstreamOrigin}/search`;
 
 // 搜索推荐
 router.get('/top', async (ctx) => {

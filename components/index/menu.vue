@@ -19,8 +19,8 @@
       @mouseenter="sover"
       @mouseleave="sout"
     >
-      <template v-for="(item, idx1) in curdetail.child">
-        <h4 :key="idx1">
+      <template v-for="(item, idx1) in curdetail.child" :key="idx1">
+        <h4>
           {{ item.title }}
         </h4>
         <span

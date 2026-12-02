@@ -1,6 +1,6 @@
 <template>
   <div class="layout-blank">
-    <nuxt />
+    <slot />
   </div>
 </template>
 
