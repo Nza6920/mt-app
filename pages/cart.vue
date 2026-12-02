@@ -32,28 +32,32 @@
 <script>
   import List from '@/components/cart/list.vue'
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       List
     },
-    async asyncData(ctx) {
-      let {status, data: {code, data: {name, price}}} = await ctx.$axios.post('/cart/getCart', {
-        id: ctx.query.id
+    async asyncData(nuxtApp) {
+      const id = useRoute().query.id
+      const { status, data } = await nuxtApp.$axios.post('/cart/getCart', {
+        id
       })
-      if (status === 200 && code === 0 && name) {
+      if (status === 200 && data?.code === 0 && data.data?.name) {
+        const { name, price } = data.data
         return {
           cart: [{
             name,
             price,
             count: 1
           }],
-          cartNo: ctx.query.id
+          cartNo: id
         }
       }
+      return { cart: [], cartNo: null }
     },
     data() {
       return {
-        cart: []
+        cart: [],
+        cartNo: null
       }
     },
     computed: {
@@ -83,7 +87,7 @@
       }
     }
 
-  }
+  })
 </script>
 
 <style lang="scss">

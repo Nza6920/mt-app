@@ -1,5 +1,5 @@
-import Router from 'koa-router'
-import axios from './utils/axios'
+import Router from '@koa/router'
+import axios, { upstreamOrigin } from './utils/axios'
 import Menu from '../dbs/models/menu'
 import Province from '../dbs/models/province'
 
@@ -7,7 +7,7 @@ let router = new Router({
   prefix: '/geo'
 })
 
-let url = 'http://cp-tools.cn/geo';
+let url = `${upstreamOrigin}/geo`;
 
 // 获取当前省份城市
 router.get('/getPosition', async (ctx) => {

@@ -103,10 +103,10 @@
   import CryptoJS from 'crypto-js'
 
   export default {
-    layout: 'blank',
     data() {
       return {
         statusMsg: '',
+        timerid: null,
         error: '',
         ruleForm: {
           name: '',
@@ -143,31 +143,18 @@
         }
       }
     },
+    beforeUnmount() {
+      clearInterval(this.timerid)
+    },
     methods: {
-      sendMsg: function () {
+      async sendMsg() {
         const self = this;
-        let namePass
-        let emailPass
         if (self.timerid) {
           return false
         }
 
-        // 验证用户名
-        this.$refs['ruleForm'].validateField('name', (valid) => {
-          namePass = valid
-        })
         self.statusMsg = ''
-        if (namePass) {
-          return false
-        }
-
-        // 验证邮箱
-        this.$refs['ruleForm'].validateField('name', (valid) => {
-          emailPass = valid
-        })
-
-        // 都通过发邮件
-        if (!namePass && !emailPass) {
+        if (await this.$refs.ruleForm.validateField(['name', 'email']).catch(() => false)) {
           self.$axios.post("/users/verify", {
             username: encodeURIComponent(self.ruleForm.name),
             email: self.ruleForm.email
@@ -179,6 +166,7 @@
                 self.statusMsg = `验证码已发送, 剩余${count--}`
                 if (count === 0) {
                   clearInterval(self.timerid)
+                  self.timerid = null
                 }
               }, 1000)
             } else {
@@ -215,6 +203,10 @@
       }
     }
   }
+</script>
+
+<script setup>
+definePageMeta({ layout: 'blank' })
 </script>
 
 <style lang="scss">

@@ -1,5 +1,3 @@
-<script
-  src="../../../study/Vue全家桶+SSR+Koa2全栈开发美团网[完整版]/源码/mt-stack-master2/mt-stack/app/server/interface/search.js"></script>
 <template>
   <el-row class="page-product">
     <el-col :span="19">
@@ -27,7 +25,7 @@
   import List from '../components/products/list'
   import Amap from '../components/public/map'
 
-  export default {
+  export default defineNuxtComponent({
     components: {
       Crumbs,
       Categroy,
@@ -43,16 +41,16 @@
         point: ''
       }
     },
-    async asyncData(ctx) {
-      let keyword = ctx.query.keyword
-      let city = ctx.store.state.geo.position.city
-      let {status: status, data: {count, pois}} = await ctx.$axios.get('/search/resultsByKeywords', {
+    async asyncData(nuxtApp) {
+      const keyword = useRoute().query.keyword || ''
+      let city = nuxtApp.$store.state.geo.position.city
+      let {status: status, data: {count, pois}} = await nuxtApp.$axios.get('/search/resultsByKeywords', {
         params: {
           keyword,
           city
         }
       })
-      let {status: status2, data: {areas, types}} = await ctx.$axios.get('/category/crumbs', {
+      let {status: status2, data: {areas, types}} = await nuxtApp.$axios.get('/category/crumbs', {
         params: {
           city
         }
@@ -78,11 +76,12 @@
           keyword,
           areas: areas.filter(item => item.type !== '').slice(0, 5),
           types: types.filter(item => item.type !== '').slice(0, 5),
-          point: (pois.find(item => item.location).location || '').split(',')
+          point: (pois.find(item => item.location)?.location || '').split(',')
         }
       }
+      return { list: [], types: [], areas: [], keyword, point: [] }
     }
-  }
+  })
 </script>
 <style lang="scss">
   @import "@/assets/css/products/index.scss";

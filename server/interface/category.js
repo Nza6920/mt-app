@@ -1,5 +1,5 @@
-import Router from 'koa-router';
-import axios from './utils/axios'
+import Router from '@koa/router';
+import axios, { upstreamOrigin } from './utils/axios'
 
 let router = new Router({prefix: '/category'})
 
@@ -18,7 +18,7 @@ router.get('/crumbs', async (ctx) => {
   //   }
   // }
 
-  let {status, data: {areas, types}} = await axios.get('http://cp-tools.cn/categroy/crumbs', {
+  let {status, data: {areas, types}} = await axios.get(`${upstreamOrigin}/categroy/crumbs`, {
     params: {
       city: ctx.query.city.replace('市', '') || "北京"
     }

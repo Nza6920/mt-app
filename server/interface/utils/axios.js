@@ -8,4 +8,6 @@ const instance = axios.create({
   }
 })
 
+export const upstreamOrigin = new URL(process.env.MT_UPSTREAM_URL ?? 'http://cp-tools.cn').origin
+
 export default instance
