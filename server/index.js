@@ -47,9 +47,7 @@ async function start() {
   app.use(json())
 
   // 连数据库
-  mongoose.connect(dbConfig.dbs, {
-    useNewUrlParser: true
-  })
+  await mongoose.connect(dbConfig.dbs)
   app.use(passport.initialize())
   app.use(passport.session())
 

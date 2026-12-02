@@ -72,5 +72,5 @@
 </script>
 
 <style lang="scss">
-  @import "@/assets/css/changeCity/categroy.scss";
+  @import "@/assets/css/changecity/categroy.scss";
 </style>
