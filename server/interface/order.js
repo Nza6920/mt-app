@@ -29,7 +29,7 @@ router.post('/createOrder', async ctx => {
     try {
       let result = await order.save();
       if (result) {
-        await findCart.remove();
+        await findCart.deleteOne();
         ctx.body = {
           code: 0,
           id: orderId
