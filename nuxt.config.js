@@ -11,5 +11,9 @@ export default defineNuxtConfig({
     }
   },
   css: ['element-plus/dist/index.css', '@/assets/css/main.css'],
-  nitro: { preset: 'node-server' }
+  nitro: {
+    prerender: {
+      ignore: [/^\/(?:my|app|center|site|userCenter|coop|wap|kai)$/]
+    }
+  }
 })

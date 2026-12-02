@@ -18,4 +18,4 @@ npm run start
 
 The server listens on port 3000 by default. Set `MONGODB_URI` to override the default local MongoDB database. Set `MT_SESSION_KEYS` to a comma-separated list of session signing keys for a deployed instance. Set `MT_UPSTREAM_URL` to override the geo and search service origin.
 
-`npm run generate` produces static pages. The Koa API and its database still need to be hosted for interactive features.
+`npm run generate` produces static pages. Serve the Koa API from the same origin to enable interactive features on a static deployment.

@@ -1,5 +1,5 @@
 import Router from '@koa/router'
-import Redis from 'koa-redis'
+import { redis } from '../dbs/redis'
 import nodeMailer from 'nodemailer'
 import User from '../dbs/models/users'
 import Passport from './utils/passport'
@@ -12,7 +12,7 @@ let router = new Router({
 })
 
 
-let Store = new Redis().client
+const Store = redis.client
 
 // 注册
 router.post('/signup', async (ctx, next) => {

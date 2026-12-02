@@ -1,11 +1,8 @@
 import { IncomingMessage } from 'node:http'
-import { handleKoaRequest } from '../index'
-
-const apiPrefixes = new Set(['users', 'geo', 'search', 'category', 'cart', 'order'])
+import { handleKoaRequest, isKoaRoute } from '../index'
 
 export default defineEventHandler(async (event) => {
-  const [, prefix, route] = getRequestURL(event).pathname.split('/')
-  if (!apiPrefixes.has(prefix) || !route) return
+  if (!isKoaRoute(getRequestURL(event).pathname, event.method)) return
 
   const request = event.node.req
   // Nitro's in-process SSR fetches carry an already buffered request body.
