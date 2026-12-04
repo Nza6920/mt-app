@@ -6,6 +6,7 @@ import json from 'koa-json'
 import dbConfig from './dbs/config'
 import { redis } from './dbs/redis'
 import passport from './interface/utils/passport'
+import { passportSession } from './interface/utils/passport-session.mjs'
 import users from './interface/users'
 import geo from './interface/geo'
 import search from './interface/search'
@@ -29,6 +30,7 @@ app.use((ctx, next) => {
 })
 app.use(bodyParser({ extendTypes: ['json', 'form', 'text'] }))
 app.use(json())
+app.use(passportSession)
 app.use(passport.initialize())
 app.use(passport.session())
 
